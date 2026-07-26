@@ -1,30 +1,47 @@
 ---
-import Navbar from '../components/Navbar.astro';
-import Wrap from '../components/Wrap.jsx';
-import Wrap_think from '../components/Wrap_think.jsx';
 import Layout from '../layouts/Layout.astro';
-import "../styles/global.css";
+import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
-import Joseph from '../components/Joseph.astro';
-import Wrap_like from '../components/Wrap_like.jsx';
+import Transition from '../components/Transition.astro';
+import Journey from '../components/Journey.astro';
+import Moments from '../components/Moments.astro';
+import GrowthPlan from '../components/GrowthPlan.astro';
+import Testimonials from '../components/Testimonials.astro';
 import Foot from '../components/Foot.astro';
-import Wrap_other from '../components/Wrap_other.jsx';
-// import Respon from '../components/Respon.jsx';
-import Wrap_respon from '../components/Wrap_respon.astro';
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import TeladanGrid from '../components/TeladanGrid.jsx';
+import TestimonialsCarousel from '../components/TestimonialsCarousel.jsx';
+import '../styles/global.css';
 ---
 
 <Layout>
-	
-	<Navbar/>
-	<Hero></Hero>
-	<Joseph></Joseph>
-    <Wrap client:only="react"/>
-	<Wrap_think client:only="react"/>
-	<Wrap_respon />
-	<Wrap_like client:only="react" />
-	<Wrap_other client:only="react" />
-	<Foot>
-	
+  <Navbar />
+  <main>
+    <Hero />
+    <Transition />
+    <Journey />
+    <Moments />
+
+    <section id="teladan" class="section-padding scroll-mt-24">
+      <div class="section-container">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="section-label mb-4 bg-second/40">9 Karakter TELADAN</span>
+          <h2 class="font-itim text-3xl sm:text-4xl lg:text-5xl">How I grew as a leader</h2>
+          <p class="mt-3 text-lg text-ink-muted font-lusitana">
+            Reflection on the TELADAN characteristics that developed through Lead Other —
+            based on self-reflection and feedback from my team.
+          </p>
+        </div>
+        <div class="mt-10">
+          <TeladanGrid client:load />
+        </div>
+      </div>
+    </section>
+
+    <Testimonials>
+      <TestimonialsCarousel client:load />
+    </Testimonials>
+
+    <GrowthPlan />
+  </main>
+  <Foot />
 </Layout>

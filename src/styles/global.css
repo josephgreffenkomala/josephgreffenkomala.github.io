@@ -3,94 +3,99 @@
 @plugin "tailwindcss-motion";
 @import "tailwindcss";
 
-@theme{
-    --color-base: #FFF5E1;
-    --color-first: #5189D3;
-    --color-second: #FED363;
-    --color-third: #83D6E8;
-    --color-third-light: #BAE8F2;
-    --color-third-dark: #74BECE;
-    --color-fourth-dark: #8E542B;
-    --color-fourth: #FF984D;
-    --color-fourth-light: #FEE7A8;
-    --color-fourth-mid: #FFBA88 ;
-    --color-fifth: #01BBB6;
-    --color-fifth-light: #C7F0EF;
-    --color-fifth-dark: #009B9A;
-    --color-sixth: #FE6B75;
-    --font-itim: 'Itim', cursive;
-    --font-lusitana: 'Lusitana', serif;
+@theme {
+  --color-base: #FFF5E1;
+  --color-base-dark: #F5E6CC;
+  --color-first: #5189D3;
+  --color-first-light: #7BA8E0;
+  --color-first-dark: #3D6FB0;
+  --color-second: #FED363;
+  --color-third: #83D6E8;
+  --color-third-light: #BAE8F2;
+  --color-third-dark: #74BECE;
+  --color-fourth-dark: #8E542B;
+  --color-fourth: #FF984D;
+  --color-fourth-light: #FEE7A8;
+  --color-fourth-mid: #FFBA88;
+  --color-fifth: #01BBB6;
+  --color-fifth-light: #C7F0EF;
+  --color-fifth-dark: #009B9A;
+  --color-sixth: #FE6B75;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #5c5c5c;
+  --font-itim: 'Itim', cursive;
+  --font-lusitana: 'Lusitana', serif;
 
-    --shadow-sm:6px 6px 4px 0px rgba(0, 0, 0, 0.7);
-    --shadow-md:6px 6px 4px 6px rgba(0, 0, 0, 0.7);
-    --shadow-lg:6px 6px 4px 6px rgba(0, 0, 0, 0.7);
-    --shadow-sm-left: -6px 6px 4px 6px rgba(0, 0, 0, 0.7);
+  --shadow-card: 4px 4px 0px 0px rgba(0, 0, 0, 0.85);
+  --shadow-card-sm: 3px 3px 0px 0px rgba(0, 0, 0, 0.75);
+  --shadow-card-hover: 6px 6px 0px 0px rgba(0, 0, 0, 0.85);
+}
 
+html {
+  scroll-behavior: smooth;
+}
 
-    --animate-zoom: zoom 1s ease-in-out ;
-    @keyframes zoom {
-        0% {
-            filter: blur(8px);
-            /* opacity: 0; */
-        }
-        100% {
-            transform: scale(1.33) translateX(-9em);
-            filter: blur(0px);
-            /* opacity: 1; */
-        }
-    }
-    --animate-zoom-lg: zoom-lg 1s ease-in-out ;
-    @keyframes zoom-lg {
-        0% {
-            filter: blur(8px);
-            /* opacity: 0; */
-        }
-        100% {
-            transform: scale(1.33) translateX(-10em);
-            width:40rem;
-            filter: blur(0px);
-            /* opacity: 1; */
-        }
-    }
-    --animate-left-lg: left-lg 1s ease-in-out ;
-    @keyframes left-lg {
-        0% {
+body {
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-            /* opacity: 0; */
-        }
-        100% {
-            transform: scale(0.75) translateX(-13em);
-            width:20rem;
-            filter: blur(8px);
+::selection {
+  background-color: var(--color-second);
+  color: var(--color-ink);
+}
 
-            /* opacity: 1; */
-        }
-    }
+.section-container {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
 
+.section-padding {
+  @apply py-16 sm:py-20 lg:py-24;
+}
 
+.card-surface {
+  @apply rounded-3xl border-2 border-black bg-white;
+  box-shadow: var(--shadow-card-sm);
+}
 
-    --animate-rotate-mid: rotate-mid 1s ease-in-out ;
-    @keyframes rotate-mid {
-        100% {
-            transform: translateX(-250px) scale(0.5);
-            filter: blur(8px);
-            opacity: 0;
-        }
-    }
+.card-surface-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-    --animate-rotate-right: rotate-right 1s ease-in-out ;
-    @keyframes rotate-right {
-        0% {
-            transform: translateX(0px) scale(1);
-            filter: blur(8px);
-            opacity: 1;
-        }
-        100% {
-            transform: translateX(-250px) scale(1.2);
-            filter: blur(0px);
-            opacity: 1;
-        }
-    }
+.card-surface-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-card-hover);
+}
 
+.section-label {
+  @apply inline-flex items-center gap-2 rounded-full border-2 border-black px-4 py-1.5 text-sm font-lusitana;
+}
 
+.placeholder-mark {
+  @apply rounded-md bg-fourth-light/60 px-1.5 py-0.5 text-sm italic text-fourth-dark;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }

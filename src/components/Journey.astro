@@ -1,0 +1,118 @@
+---
+import { journey } from '../data/portfolio';
+
+const iconPaths: Record<string, string> = {
+  users: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z",
+  handshake: "M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 100 3h2a1.5 1.5 0 001.5-1.5v-3a1.5 1.5 0 00-1.5-1.5H7zM7 11.5h2.5M17 11.5V14m0-2.5v-6a1.5 1.5 0 10-3 0m3 6a1.5 1.5 0 110 3h-2a1.5 1.5 0 01-1.5-1.5v-3a1.5 1.5 0 011.5-1.5H17z",
+  rocket: "M13 10V3L4 14h7v7l9-11h-7z",
+};
+---
+
+<section id="journey" class="section-padding scroll-mt-24">
+  <div class="section-container">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="section-label mb-4 bg-third-light/50">Community Option</span>
+        <h2 class="font-itim text-3xl sm:text-4xl lg:text-5xl">{journey.title}</h2>
+        <p class="mt-2 text-lg text-ink-muted font-lusitana">{journey.subtitle}</p>
+      </div>
+      <span class="rounded-full border-2 border-black bg-fourth-light px-4 py-2 text-sm font-lusitana">
+        {journey.period}
+      </span>
+    </div>
+
+    <div class="mt-10 card-surface overflow-hidden">
+      <div class="grid lg:grid-cols-2">
+        <div class="border-b border-black/10 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+          <h3 class="font-itim text-2xl sm:text-3xl">{journey.initiativeName}</h3>
+          <p class="mt-2 text-ink-muted font-lusitana">{journey.initiativeTagline}</p>
+          <div class="mt-4 inline-flex rounded-xl bg-first/10 px-3 py-1.5 text-sm font-bold text-first font-lusitana">
+            Role: {journey.role}
+          </div>
+          <p class="mt-6 whitespace-pre-line leading-relaxed text-ink-muted font-lusitana">
+            {journey.story}
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 p-4 sm:p-6">
+          {
+            journey.images.map((img, i) => (
+              <img
+                src={img}
+                alt={`Change initiative photo ${i + 1}`}
+                class={`rounded-2xl border-2 border-black object-cover ${i === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}
+                loading="lazy"
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      {
+        journey.roleDetails.map((detail) => (
+          <article class="card-surface card-surface-hover p-5">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-first/15">
+              <svg class="h-5 w-5 text-first" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={iconPaths[detail.icon]} />
+              </svg>
+            </div>
+            <h4 class="font-itim text-xl">{detail.label}</h4>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted font-lusitana">{detail.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div>
+        <h3 class="font-itim text-2xl">Challenges faced</h3>
+        <div class="mt-4 space-y-4">
+          {
+            journey.challenges.map((challenge, i) => (
+              <article class="card-surface p-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-sixth font-lusitana">
+                  Challenge {i + 1}
+                </span>
+                <h4 class="mt-1 font-itim text-lg">{challenge.title}</h4>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted font-lusitana">{challenge.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-itim text-2xl">Key lesson</h3>
+        <blockquote class="card-surface mt-4 border-l-4 border-l-fifth bg-fifth-light/30 p-6">
+          <p class="whitespace-pre-line text-lg italic leading-relaxed text-ink font-lusitana">
+            "{journey.lesson.replace(/^\[|\]$/g, '').trim()}"
+          </p>
+        </blockquote>
+
+        <h3 class="mt-8 font-itim text-2xl">Impact highlights</h3>
+        <ul class="mt-4 space-y-3">
+          {
+            journey.impactHighlights.map((item) => (
+              <li class="flex gap-3 rounded-2xl border-2 border-black/10 bg-white px-4 py-3 font-lusitana text-ink-muted">
+                <span class="text-fifth">✦</span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {
+        journey.achievements.map((stat) => (
+          <div class="card-surface card-surface-hover p-5 text-center">
+            <p class="font-itim text-3xl text-first sm:text-4xl">{stat.value}</p>
+            <p class="mt-1 text-xs sm:text-sm text-ink-muted font-lusitana">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,26 +1,77 @@
 ---
-import astroLogo from '../assets/astro.svg';
-import background from '../assets/background.svg';
-import "../styles/global.css";
+import { profile } from '../data/portfolio';
 ---
-<div class="bg-white py-15 mt-5">
-    <div class="ml-[20em] flex ">
-        <div class="">
-            <img src="/cat.png" alt="joseph" class ="" />
-        
+
+<section id="home" class="section-padding scroll-mt-24">
+  <div class="section-container">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <div class="animate-fade-up order-2 lg:order-1">
+        <div class="section-label mb-6 bg-second/40">
+          <span class="h-2 w-2 rounded-full bg-first"></span>
+          {profile.program} · {profile.foundation}
         </div>
-        
-        <div class="flex flex-col justify-center ml-10">
-    <p class="font-itim text-3xl mb-2">Hello there!</p>
-    <p class="font-itim text-5xl mb-4">Ever met someone <br>who explore with a plan?</p>
-    <p class="font-itim text-lg mb-1">
-        That's me, <span class="text-xl text-fifth font-bold">Joseph</span>
-    </p>
-    <p class="font-itim mb-6">Welcome to my little world.</p>
-    <p class="font-itim mt-8  text-gray-500">Scroll down to explore more about me!</p>
-</div>
+
+        <h1 class="font-itim text-4xl leading-tight sm:text-5xl lg:text-6xl">
+          Leadership Portfolio
+          <span class="mt-2 block text-first">Lead Other</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted font-lusitana">
+          A reflection on how I grew from self-awareness into shared leadership — 
+          leading with others, creating impact, and learning what it means to empower a team.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#transition"
+            class="inline-flex items-center rounded-2xl border-2 border-black bg-fifth px-5 py-2.5 font-lusitana font-bold text-white shadow-card-sm transition hover:-translate-y-0.5 hover:bg-fifth-dark"
+          >
+            Read my story
+          </a>
+          <a
+            href="#journey"
+            class="inline-flex items-center rounded-2xl border-2 border-black bg-white px-5 py-2.5 font-lusitana font-bold shadow-card-sm transition hover:-translate-y-0.5 hover:bg-base"
+          >
+            Change initiative
+          </a>
+        </div>
+
+        <dl class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div class="card-surface card-surface-hover p-4">
+            <dt class="text-xs uppercase tracking-wide text-ink-muted font-lusitana">Phase</dt>
+            <dd class="mt-1 font-itim text-xl text-fifth-dark">{profile.phase}</dd>
+          </div>
+          <div class="card-surface card-surface-hover p-4">
+            <dt class="text-xs uppercase tracking-wide text-ink-muted font-lusitana">Cohort</dt>
+            <dd class="mt-1 font-itim text-xl">{profile.cohort}</dd>
+          </div>
+          <div class="card-surface card-surface-hover col-span-2 p-4 sm:col-span-1">
+            <dt class="text-xs uppercase tracking-wide text-ink-muted font-lusitana">University</dt>
+            <dd class="mt-1 font-itim text-lg leading-snug">{profile.university}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="animate-fade-up relative order-1 lg:order-2" style="animation-delay: 0.15s">
+        <div class="card-surface relative overflow-hidden p-3">
+          <img
+            src={profile.heroImage}
+            alt={`${profile.name} during a TELADAN activity`}
+            class="aspect-[4/5] w-full rounded-2xl object-cover"
+            loading="eager"
+          />
+          <div class="absolute bottom-6 left-6 right-6 rounded-2xl border-2 border-black bg-white/95 p-4 shadow-card-sm">
+            <p class="font-itim text-lg">{profile.name}</p>
+            <p class="text-sm text-ink-muted font-lusitana">{profile.major} · Tanoto Scholar</p>
+          </div>
+        </div>
+        <img
+          src="/cat.png"
+          alt=""
+          aria-hidden="true"
+          class="animate-float absolute -right-2 -top-4 hidden w-20 sm:block lg:-right-6 lg:w-24"
+        />
+      </div>
     </div>
-
-
-    
-</div>
+  </div>
+</section>

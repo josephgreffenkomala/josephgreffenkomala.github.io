@@ -1,22 +1,33 @@
 ---
-import astroLogo from '../assets/astro.svg';
-import background from '../assets/background.svg';
+import { navSections } from '../data/portfolio';
 import "../styles/global.css";
 ---
-<div class="m-4 text-sm flex items-center justify-between p-4 top-0 z-100 bg-white  border-2 rounded-2xl sticky">
-    <a href="/" class="flex items-center bg-midnight">
-        <span class="ml-5 font-bold text-tide font-itim tracking-[0.4em]">J   O   S   E   P   H</span>
-    </a>
-    <nav class="flex space-x-8 mr-10 ">
-        <a href="/" class="text-black hover:text-gray-800 font-itim">About Me</a>
-        <a href="/unique-things" class="text-black hover:text-gray-800 font-itim">Unique Things</a>
-        <a href="/mission" class="text-black hover:text-gray-800 font-itim">Mission Statements</a>
-        <a href="/achievement" class="text-black hover:text-gray-800 font-itim">Achievements</a>
 
+<header class="sticky top-0 z-50 px-4 pt-4 sm:px-6">
+  <div class="section-container !px-0">
+    <nav
+      class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-black bg-white/95 px-4 py-3 shadow-card-sm backdrop-blur-md sm:px-6"
+      aria-label="Main navigation"
+    >
+      <a href="#home" class="group flex items-center gap-2">
+        <span class="font-itim text-lg tracking-[0.25em] text-first sm:text-xl">JOSEPH</span>
+        <span class="hidden rounded-full bg-fifth-light px-2 py-0.5 text-xs font-lusitana text-fifth-dark sm:inline">
+          Lead Other
+        </span>
+      </a>
 
-        
+      <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
+        {
+          navSections.slice(1).map((section) => (
+            <a
+              href={`#${section.id}`}
+              class="rounded-xl px-2.5 py-1.5 text-xs font-lusitana text-ink-muted transition-colors hover:bg-base hover:text-ink sm:px-3 sm:text-sm"
+            >
+              {section.label}
+            </a>
+          ))
+        }
+      </div>
     </nav>
-
-
-    
-</div>
+  </div>
+</header>
